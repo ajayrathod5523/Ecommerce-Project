@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Order Successfully Placed!</h1>
+
+<h2>Thank You, {{ order.name }}!</h2>
+
+<p>Your Order ID: {{ order.id }}</p>
+
+<p>Total Amount: ₹{{ order.total }}</p>
+
+<a href="/">Continue Shopping</a>
+
+{% endblock %}

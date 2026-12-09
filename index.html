@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Welcome to ShopEase</h1>
+<h2>Our Products</h2>
+
+<div class="products">
+
+    {% for product in products %}
+
+    <div class="card">
+
+{% if product.name | lower | trim == "headphones" %}
+
+    <img src="{{ url_for('static', filename='images/headphone.jpg') }}"
+         alt="Headphones">
+
+{% elif product.name | lower | trim == "smart watch" %}
+
+    <img src="{{ url_for('static', filename='images/smartwatch.jpg') }}"
+         alt="Smart Watch">
+
+{% elif product.name | lower | trim == "running shoes" %}
+
+    <img src="{{ url_for('static', filename='images/running_shoes.jpg') }}"
+         alt="Running Shoes">
+
+{% elif product.name | lower | trim == "backpack" %}
+
+    <img src="{{ url_for('static', filename='images/backpack.jpg') }}"
+         alt="Backpack">
+
+{% elif product.name | lower | trim == "wireless earbuds" %}
+    <img src="{{ url_for('static', filename='images/earbuds.jpg') }}" alt="Wireless Earbuds">
+
+{% elif product.name | lower | trim == "laptop" %}
+    <img src="{{ url_for('static', filename='images/laptop.jpg') }}" alt="Laptop">
+
+{% elif product.name | lower | trim == "water bottle" %}
+    <img src="{{ url_for('static', filename='images/water_bottle.jpg') }}" alt="Water Bottle">
+
+{% elif product.name | lower | trim == "sunglasses" %}
+    <img src="{{ url_for('static', filename='images/sunglasses.jpg') }}" alt="Sunglasses">
+
+{% elif product.name | lower | trim == "gaming keyboard" %}
+    <img src="{{ url_for('static', filename='images/keyboard.jpg') }}" alt="Sunglasses">
+
+{% elif product.name | lower | trim == "wireless mouse" %}
+    <img src="{{ url_for('static', filename='images/mouse.jpg') }}" alt="Sunglasses">
+
+{% elif product.name | lower | trim == "bluetooth speaker" %}
+    <img src="{{ url_for('static', filename='images/speaker.jpg') }}" alt="Sunglasses">
+
+{% elif product.name | lower | trim == "power bank" %}
+    <img src="{{ url_for('static', filename='images/powerbank.jpg') }}" alt="Sunglasses">
+
+{% else %}
+
+    <img src="{{ product.image }}" alt="{{ product.name }}">
+
+{% endif %}
+
+        <h3>{{ product.name }}</h3>
+
+        <p>{{ product.description }}</p>
+
+        <h3>₹{{ product.price }}</h3>
+
+        <form action="{{ url_for('add_to_cart', id=product.id) }}"
+              method="POST">
+
+            <button type="submit">Add to Cart</button>
+
+        </form>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

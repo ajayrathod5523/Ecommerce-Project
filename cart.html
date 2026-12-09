@@ -1,0 +1,133 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="cart-container">
+
+    <h1 class="cart-heading">🛒 Shopping Cart</h1>
+
+    {% if items %}
+
+    <div class="cart-items">
+
+        {% for item in items %}
+
+        <div class="cart-item">
+
+            <!-- Product Image -->
+
+            {% if item.product.name | lower | trim == "running shoes" %}
+
+                <img
+                    src="{{ url_for('static', filename='images/running_shoes.jpg') }}"
+                    alt="Running Shoes"
+                    class="cart-product-image"
+                >
+
+            {% elif item.product.name | lower | trim == "headphones" %}
+
+                <img
+                    src="{{ url_for('static', filename='images/headphone.jpg') }}"
+                    alt="Headphones"
+                    class="cart-product-image"
+                >
+
+            {% elif item.product.name | lower | trim in ["smartwatch", "smart watch"] %}
+
+                <img
+                    src="{{ url_for('static', filename='images/smartwatch.jpg') }}"
+                    alt="Smart Watch"
+                    class="cart-product-image"
+                >
+
+            {% elif item.product.name | lower | trim == "backpack" %}
+
+                <img
+                    src="{{ url_for('static', filename='images/backpack.jpg') }}"
+                    alt="Backpack"
+                    class="cart-product-image"
+                >
+
+            {% else %}
+
+                <img
+                    src="{{ url_for('static', filename=item.product.image.replace('static/', '')) }}"
+                    alt="{{ item.product.name }}"
+                    class="cart-product-image"
+                >
+
+            {% endif %}
+
+            <!-- Product Details -->
+
+            <div class="cart-details">
+
+                <h3>{{ item.product.name }}</h3>
+
+                <p>
+                    <strong>Quantity:</strong>
+                    {{ item.quantity }}
+                </p>
+
+                <p class="cart-price">
+                    <strong>Price:</strong>
+                    ₹{{ "%.2f"|format(item.subtotal) }}
+                </p>
+
+                <!-- Remove Item Button -->
+
+                <form
+                    action="{{ url_for('remove_from_cart', id=item.product.id) }}"
+                    method="POST"
+                >
+
+                    <button type="submit" class="remove-btn">
+                        Remove Item
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Cart Summary -->
+
+    <div class="cart-summary">
+
+        <h2>
+            Total Amount: ₹{{ "%.2f"|format(total) }}
+        </h2>
+
+        <a href="{{ url_for('checkout') }}" class="checkout-btn">
+            Proceed to Checkout →
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <!-- Empty Cart -->
+
+    <div class="empty-cart">
+
+        <h2>Your Cart is Empty! 🛒</h2>
+
+        <p>Add some products to continue shopping.</p>
+
+        <a href="{{ url_for('home') }}" class="continue-btn">
+            Continue Shopping
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
